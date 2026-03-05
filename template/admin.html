@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <style>
+        /* Add some basic styling */
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 5px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <h2>Admin Panel</h2>
+    <a href="/logout">Logout</a>
+
+    <h3>Manage Hotels</h3>
+    <h4>Add New Hotel</h4>
+    <form action="/add_hotel" method="post">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br>
+
+        <label for="description">Description:</label><br>
+        <textarea id="description" name="description" required></textarea><br>
+
+        <label for="price_per_night">Price per Night:</label><br>
+        <input type="number" id="price_per_night" name="price_per_night" required><br>
+
+        <input type="submit" value="Add Hotel">
+    </form>
+
+    <!-- Update Existing Hotel -->
+    <h4>Update Existing Hotel</h4>
+    <form action="/update_hotel" method="post">
+        <label for="hotel_id_update">Select Hotel:</label><br>
+        <select id="hotel_id_update" name="hotel_id">
+            <!-- Dynamically list hotels -->
+            {% for hotel in hotels %}
+            <option value="{{ hotel.hotel_id }}">{{ hotel.name }}</option>
+            {% endfor %}
+        </select><br>
+
+        <label for="name_update">Name:</label><br>
+        <input type="text" id="name_update" name="name" required><br>
+
+        <label for="description_update">Description:</label><br>
+        <textarea id="description_update" name="description" required></textarea><br>
+
+        <label for="price_update">Price per Night:</label><br>
+        <input type="number" id="price_update" name="price_per_night" required><br>
+
+        <input type="submit" value="Update Hotel">
+    </form>
+
+    <!-- Delete Hotel -->
+    <h4>Delete Hotel</h4>
+    <form action="/delete_hotel" method="post">
+        <label for="hotel_id_delete">Select Hotel to Delete:</label><br>
+        <select id="hotel_id_delete" name="hotel_id">
+            <!-- Dynamically list hotels -->
+            {% for hotel in hotels %}
+            <option value="{{ hotel.hotel_id }}">{{ hotel.name }}</option>
+            {% endfor %}
+        </select><br>
+
+        <input type="submit" value="Delete Hotel">
+    </form>
+
+    <h3>View All Bookings</h3>
+    <!-- Table to display all bookings -->
+    <table>
+        <tr>
+            <th>Booking ID</th>
+            <th>User</th>
+            <th>Hotel</th>
+            <th>Check-in Date</th>
+            <th>Check-out Date</th>
+            <th>Rooms</th>
+            <th>Total Price</th>
+        </tr>
+        <!-- Loop through bookings and display them -->
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.booking_id }}</td>
+            <td>{{ booking.username }}</td>
+            <td>{{ booking.hotel_name }}</td>
+            <td>{{ booking.check_in_date }}</td>
+            <td>{{ booking.check_out_date }}</td>
+            <td>{{ booking.number_of_rooms }}</td>
+            <td>{{ booking.total_price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+</head>
+<body>
+    <h2>Welcome to the Hotel Booking System</h2>
+    <a href="/logout">Logout</a>
+    <h3>Available Hotels</h3>
+    {% for hotel in hotelDetails %}
+        <div>
+            <h4>{{ hotel.name }}</h4>
+            <p>{{ hotel.description }}</p>
+            <p>Price per night: {{ hotel.price_per_night }}</p>
+            <a href="/book_hotel/{{ hotel.hotel_id }}">Book Now</a>
+        </div>
+    {% endfor %}
+</body>
+</html>
